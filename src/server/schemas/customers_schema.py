@@ -3,7 +3,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 
-class CreateCustomer(BaseModel):
+class CreateCustomerRequest(BaseModel):
     first_name: str = Field(min_length= 1 , max_length = 100)
     last_name : str = Field(min_length=1, max_length= 100)
     email_id: EmailStr
@@ -11,10 +11,10 @@ class CreateCustomer(BaseModel):
 
 # Full replacement (PUT): clients always send the complete details,
 # so the rules are the same as CreateCustomer.
-class UpdateCustomer(CreateCustomer):
+class UpdateCustomer(CreateCustomerRequest):
     pass
 
-class CustomerOut(BaseModel):
+class CreateOrUpdateCustomerResponse(BaseModel):
     model_config = ConfigDict(from_attributes= True)
     customer_id: int
     first_name: str 
