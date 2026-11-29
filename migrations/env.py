@@ -16,7 +16,7 @@ config = context.config
 
 # Use the same DATABASE_URL as the app (from .env), not alembic.ini.
 # "%" is escaped because the ini parser treats it as special.
-config.set_main_option("sqlalchemy.url", settings.DATABASE_URL.replace("%", "%%"))
+config.set_main_option("sqlalchemy.url", settings.DATABASE_URL.get_secret_value().replace("%", "%%"))
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.

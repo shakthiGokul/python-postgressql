@@ -41,7 +41,7 @@ def create_access_token(customer_id: int) -> tuple[str, datetime]:
         "iat": now,
         "exp": expires_at,
     }
-    token = jwt.encode(payload, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)
+    token = jwt.encode(payload, settings.JWT_SECRET_KEY.get_secret_value(), algorithm=settings.JWT_ALGORITHM)
     return token, expires_at
 
 
