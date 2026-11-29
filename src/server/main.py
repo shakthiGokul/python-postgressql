@@ -3,9 +3,11 @@ from contextlib import asynccontextmanager
 import uvicorn
 from fastapi import FastAPI
 
-from server.api.v1.customers_api import router as Customers_router
+from server.api.v1.router import api_router as api_v1_router
+from server.core.config import settings
 from server.db.engine import engine
-from server.models.customers_model import Customers  # noqa: F401  (registers the customers table with Base)
+
+API_V1_PREFIX = "/api/v1"
 
 
 @asynccontextmanager
@@ -16,16 +18,27 @@ async def lifespan(app: FastAPI):
     engine.dispose()
 
 
-app = FastAPI(title="CRM", lifespan=lifespan)
-app.include_router(Customers_router)
+app = FastAPI(
+    title="CRM",
+    version="1.0.0",
+    lifespan=lifespan,
+    docs_url="/docs" if settings.DEBUG else None,
+    redoc_url="/redoc" if settings.DEBUG else None,
+    openapi_url=f"{API_V1_PREFIX}/openapi.json" if settings.DEBUG else None,
+)
 
-@app.get("/health")
+app.include_router(api_v1_router, prefix=API_V1_PREFIX)
+
+
+# Kept outside the versioned prefix so load balancers / uptime checks have a stable URL
+@app.get("/health", tags=["health"])
 def health():
     return {"status": "ok"}
 
+
 def main():
-    uvicorn.run("server.main:app" , reload= True)
-   
+    # Auto-reload is a dev convenience only
+    uvicorn.run("server.main:app", reload=settings.DEBUG)
 
 
 if __name__ == "__main__":

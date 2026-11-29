@@ -21,6 +21,12 @@ class Settings:
         self.POOL_TIMEOUT = int(os.getenv("POOL_TIMEOUT", 30))
         self.MAX_OVERFLOW = int(os.getenv("MAX_OVERFLOW", 10))
         self.POOL_RECYCLE = int(os.getenv("POOL_RECYCLE", 300))
+        jwt_secret_key = os.getenv("JWT_SECRET_KEY")
+        if not jwt_secret_key:
+            raise RuntimeError("JWT_SECRET_KEY is not set")
+        self.JWT_SECRET_KEY = jwt_secret_key
+        self.JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
+        self.ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", 30))
 
 
 settings = Settings()
