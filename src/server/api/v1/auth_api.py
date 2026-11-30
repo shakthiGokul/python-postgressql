@@ -72,10 +72,7 @@ def customer_signup(data: SignupRequest, session: SessionDep):
 def customer_login(data: LoginRequest, session: SessionDep):
     auth = session.scalars(select(Auth).where(Auth.user_name == data.user_name)).first()
 
-    if auth is None:
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, INVALID_LOGIN)
-
-    if not password_hash.verify(data.password, auth.password):
+    if auth is None or not password_hash.verify(data.password, auth.password):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, INVALID_LOGIN)
 
     # Status lives on the account, so a user without a profile yet can still log in
