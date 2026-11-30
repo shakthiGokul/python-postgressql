@@ -73,7 +73,6 @@ def customer_login(data: LoginRequest, session: SessionDep):
     auth = session.scalars(select(Auth).where(Auth.user_name == data.user_name)).first()
 
     if auth is None:
-        password_hash.verify(data.password, DUMMY_HASH)  # keep timing the same as a real check
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, INVALID_LOGIN)
 
     if not password_hash.verify(data.password, auth.password):
