@@ -8,11 +8,14 @@
 - [x] Settings per environment (`dev` / `production`) with pydantic-settings + `.env.example`
 - [x] Password hashing (pwdlib + Argon2) and JWT access token on login (PyJWT)
 - [ ] Create `.env.dev` from `.env.example` (production values go on the hosting platform)
-- [ ] Import the auth model in `migrations/env.py`, then migration: `add account status and auth table`
+- [x] Import the auth model in `migrations/env.py`, then migration: `add account status and auth table` (applied to dev)
+- [ ] Apply the same migration to production: `APP_ENV=production uv run alembic upgrade head`
 - [ ] Customer endpoints: get one, replace (PUT), delete
-- [ ] Signup creates customer + auth together in one transaction (client never sends `customer_id`)
-- [ ] Login: same 401 + same message for unknown user and wrong password; put back the dummy-hash timing check
-- [ ] Fix iCloud hidden-file issue (move project off Desktop, or use a `.nosync` venv)
+- [x] Signup creates customer + auth together in one transaction (client never sends `customer_id`)
+- [x] Login: same 401 + same message for unknown user and wrong password; dummy-hash timing check
+- [x] Account-first flow: signup creates only the auth row (auth generates `customer_id`, holds `account_status`); customers is the profile linked to it
+- [ ] Customer (profile) flow: `get_current_user` dependency, then "create/update my profile" + "get my profile" using the ID from the token; protect or remove the open customer list
+- [x] Fix iCloud hidden-file issue: venv moved to `~/.venvs/python-postgressql`, `.venv` is a symlink to it (`.nosync` alone didn't stop iCloud)
 
 ## Production grade
 

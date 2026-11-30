@@ -2,7 +2,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
-from server.models.customers_model import AccountStatus
+from server.models.auth_model import AccountStatus
 
 class CreateCustomerRequest(BaseModel):
     first_name: str = Field(min_length= 1 , max_length = 100)

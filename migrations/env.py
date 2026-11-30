@@ -8,7 +8,7 @@ from server.db.base import Base
 
 # Import every model module so its table registers with Base.metadata.
 # A model missing here looks "deleted" to autogenerate.
-from server.models import customers_model  # noqa: F401
+from server.models import auth_model, customers_model  # noqa: F401
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

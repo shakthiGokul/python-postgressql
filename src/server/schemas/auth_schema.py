@@ -1,9 +1,10 @@
-from pydantic import BaseModel, Field
 from datetime import datetime
 
+from pydantic import BaseModel, Field
 
+
+# Signup only creates the account. Profile details are added after login.
 class SignupRequest(BaseModel):
-    customer_id: int
     user_name: str = Field(min_length=3, max_length=100)
     password: str = Field(min_length=8, max_length=128)
 
@@ -16,9 +17,9 @@ class LoginRequest(BaseModel):
 
 class AuthSignupResponse(BaseModel):
     status: str
+    customer_id: int
 
 
-# TODO: switch to access_token + expiry_time once JWT tokens are built
 class AuthLoginResponse(BaseModel):
     access_token: str
     token_type: str
