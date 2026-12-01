@@ -47,6 +47,11 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: Literal["HS256", "HS384", "HS512"] = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=30, ge=1, le=24 * 60)
 
+    # Redis (login sessions)
+    REDIS_URL: SecretStr  # contains the Redis password, so hidden in logs/reprs
+    REDIS_MAX_CONNECTIONS: int = Field(default=5, ge=1)
+    REDIS_TIMEOUT_SECONDS: float = Field(default=2.5, gt=0)  # 0 would make every call fail instantly
+
     @property
     def DEBUG(self) -> bool:
         return self.APP_ENV == "dev"

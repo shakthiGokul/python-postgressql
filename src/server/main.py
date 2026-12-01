@@ -1,20 +1,21 @@
 from contextlib import asynccontextmanager
 
 import uvicorn
-from fastapi import FastAPI
+from fastapi import FastAPI , HTTPException, status
+from redis import  RedisError
 
 from server.api.v1.router import api_router as api_v1_router
 from server.core.config import settings
 from server.db.engine import engine
+from server.db.redis_client import redis_client, redis_pool , RedisDep
 
 API_V1_PREFIX = "/api/v1"
 
-
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Tables are managed by Alembic now, so nothing to create on startup.
+    redis_client.ping()
     yield
-    # Shutdown: close every pooled connection to Neon cleanly.
+    redis_pool.disconnect()
     engine.dispose()
 
 
@@ -34,6 +35,14 @@ app.include_router(api_v1_router, prefix=API_V1_PREFIX)
 @app.get("/health", tags=["health"])
 def health():
     return {"status": "ok"}
+
+@app.get("/ready", tags=["health"])
+def ready(redis: RedisDep):
+    try:
+        redis.ping()
+    except RedisError:
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "redis unavailable") from None
+    return {"status": "ready"}
 
 
 def main():
