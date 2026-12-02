@@ -1,7 +1,7 @@
 [project]
 name = "python-neon-postgres"
 version = "0.1.0"
-requires-python = ">=3.12"
+requires-python = ">=3.15"
 dependencies = [
     "alembic>=1.20.1",
     "fastapi>=0.165.0",

@@ -1,0 +1,28 @@
+# Only what the Dockerfile copies is needed. Everything else stays out of the image.
+
+# Secrets: never bake env files into an image (settings come from env vars at runtime)
+.env
+.env.*
+
+# Local environments, tooling and caches
+.git
+.github
+.gitignore
+.venv
+.venv*
+.vscode
+.idea
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Not needed at runtime
+tests
+deploy
+src/server/deploy
+*.md
+LICENSE
+Dockerfile
+.dockerignore
